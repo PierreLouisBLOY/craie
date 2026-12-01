@@ -159,6 +159,14 @@ mark{background:var(--cauts);color:inherit;padding:0 1px}
 .alinks{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}.alink{font:600 .9rem var(--f-body);border:1px solid var(--accent);color:var(--accent);background:var(--panel);border-radius:8px;padding:6px 12px;text-decoration:none}.alink:hover{background:var(--accent-soft)}
 .adl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:.92rem}.adl dt{color:var(--muted)}.adl dd{margin:0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.foldbar{display:flex;flex-wrap:wrap;gap:6px}
+.fbtn{font:600 .85rem var(--f-body);border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 11px;border-radius:8px;cursor:pointer}
+.fbtn:hover{background:var(--hover)}
+header.compact .sub,header.compact .legend{display:none}
+.detail h3.fh{cursor:pointer;user-select:none;-webkit-user-select:none}
+.detail h3.fh::before{content:"▾";display:inline-block;width:1.1em}
+.detail h3.fh.closed::before{content:"▸"}
+.fhid{display:none!important}
 </style>
 
 <div class="wrap">
@@ -176,6 +184,7 @@ mark{background:var(--cauts);color:inherit;padding:0 1px}
     <input type="search" id="q" placeholder="Chercher une notion, un point du programme ou une formule…" aria-label="Recherche">
     <label class="chk" id="multilab"><input type="checkbox" id="multi"> notions vues sur plusieurs années</label>
     <input type="checkbox" id="div" hidden>
+    <div class="foldbar" role="group" aria-label="Affichage"><button type="button" class="fbtn" id="foldall">Tout replier</button><button type="button" class="fbtn" id="unfoldall">Tout déplier</button><button type="button" class="fbtn" id="introtog" aria-pressed="false">Masquer l’introduction</button></div>
   </div>
 </header>
 
@@ -499,4 +508,21 @@ EMBP.then(b=>b.data).then(d=>{
 }).catch(()=>{$('#tree').innerHTML='<div class="loading">Les données n’ont pas pu être chargées. Rechargez la page.</div>'});
 </script>
 
+<script>
+(()=>{const $=s=>document.querySelector(s);
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const hd=document.querySelector('header'),it=$('#introtog');
+function intro(c){hd.classList.toggle('compact',c);it.textContent=c?'Afficher l’introduction':'Masquer l’introduction';it.setAttribute('aria-pressed',c);put('craie-intro',c?'0':'1')}
+intro(get('craie-intro')==='0');it.addEventListener('click',()=>intro(!hd.classList.contains('compact')));
+$('#foldall').addEventListener('click',()=>{document.querySelectorAll('#tree details[open]').forEach(d=>d.open=false);document.querySelectorAll('#detail details[open]').forEach(d=>d.open=false);document.querySelectorAll('#detail h3.fh:not(.closed)').forEach(h=>tog(h,true));});
+$('#unfoldall').addEventListener('click',()=>{document.querySelectorAll('#tree details:not([open])').forEach(d=>d.open=true);document.querySelectorAll('#detail h3.fh.closed').forEach(h=>tog(h,false));});
+let closed=new Set();try{closed=new Set(JSON.parse(get('craie-fold')||'[]'))}catch(e){}
+function sibs(h){const out=[];let n=h.nextElementSibling;while(n&&n.tagName!=='H3'&&n.tagName!=='H2'){out.push(n);n=n.nextElementSibling}return out}
+function tog(h,c,keep){h.classList.toggle('closed',c);h.setAttribute('aria-expanded',!c);sibs(h).forEach(x=>x.classList.toggle('fhid',c));if(!keep){const k=h.textContent.trim();c?closed.add(k):closed.delete(k);put('craie-fold',JSON.stringify([...closed]))}}
+function prep(){document.querySelectorAll('#detail h3:not(.fh)').forEach(h=>{h.classList.add('fh');h.tabIndex=0;h.setAttribute('role','button');tog(h,closed.has(h.textContent.trim()),true)})}
+document.addEventListener('click',e=>{const h=e.target.closest('#detail h3.fh');if(h)tog(h,!h.classList.contains('closed'))});
+document.addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('#detail h3.fh');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tog(h,!h.classList.contains('closed'))}});
+new MutationObserver(prep).observe($('#detail'),{childList:true});prep();
+})();
+</script>
 </body></html>
