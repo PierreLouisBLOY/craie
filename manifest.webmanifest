@@ -1,7 +1,7 @@
 {
   "id": "/craie/",
-  "name": "CrAIe : notions de gestion, 1re STMG au BTS CG",
-  "short_name": "CrAIe",
+  "name": "FilièreTechno : notions de gestion, de la 1re STMG au BTS CG",
+  "short_name": "FilièreTechno",
   "description": "Les notions de gestion, de droit et d’économie de la 1re STMG au BTS CG, avec définitions, formules, organisations et annales.",
   "lang": "fr",
   "start_url": "./",

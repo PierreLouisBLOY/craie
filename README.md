@@ -1,4 +1,4 @@
-# CrAIe
+# FilièreTechno
 
 Les notions de gestion, de droit et d’économie de la 1re STMG au BTS CG : définitions par niveau, place dans les programmes officiels, formules, organisations réelles, annales du bac et un onglet Entraînement (QCM et exercices corrigés pour la 1re et la Terminale STMG).
 
