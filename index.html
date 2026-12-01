@@ -159,6 +159,8 @@ mark{background:var(--cauts);color:inherit;padding:0 1px}
 .alinks{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}.alink{font:600 .9rem var(--f-body);border:1px solid var(--accent);color:var(--accent);background:var(--panel);border-radius:8px;padding:6px 12px;text-decoration:none}.alink:hover{background:var(--accent-soft)}
 .adl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:.92rem}.adl dt{color:var(--muted)}.adl dd{margin:0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+details.nd>summary{padding:2px 0;margin:-2px 0;align-items:center}
+details.nd[open]>summary{margin-bottom:6px}
 .foldbar{display:flex;flex-wrap:wrap;gap:6px}
 .fbtn{font:600 .85rem var(--f-body);border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 11px;border-radius:8px;cursor:pointer}
 .fbtn:hover{background:var(--hover)}
@@ -340,6 +342,8 @@ function renderTree(){
 function lvlOfCtx(c){return c.startsWith('1STMG')?0:c.startsWith('TSTMG')?1:2}
 const CTXN={'1STMG_SGN':'Sciences de gestion et numérique','1STMG_MAN':'Management','1STMG_ECO':'Économie','1STMG_DROIT':'Droit','TSTMG_MSGN':'MSGN tronc commun','TSTMG_RHC':'RH et communication','TSTMG_MERC':'Mercatique','TSTMG_GF':'Gestion et finance','TSTMG_SIG':'SI de gestion','TSTMG_DROIT':'Droit','TSTMG_ECO':'Économie'};
 function ctxName(c){if(CTXN[c])return CTXN[c];const m=c.match(/BTS_P(\d)_Y(\d)/);return m?'P'+m[1]+' · '+m[2]+(m[2]==='1'?'re':'e')+' année':c}
+function NDF(){try{return new Set(JSON.parse(localStorage.getItem('craie-ndfold')||'[]'))}catch(e){return new Set()}}
+document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.nd[data-lv]'))return;const f=NDF();d.open?f.delete(d.dataset.lv):f.add(d.dataset.lv);try{localStorage.setItem('craie-ndfold',JSON.stringify([...f]))}catch(x){}},true);
 function renderDetail(){
   const n=D.notions[sel];if(!n)return;
   const steps=LV.map((l,i)=>{
@@ -367,7 +371,7 @@ function renderDetail(){
     return '<div class="def"><header><strong>'+esc(d.pub)+'</strong>'+f+'<span class="count">'+esc(d.lot)+'</span></header><p>'+esc(d.t)+'</p></div>';
   }).join(''):'<p class="empty">Aucune définition dans la base.</p>';
   const NDL={'1re':['1re STMG',1],'Tle':['Tle STMG',2],'BTS':['BTS CG',3]};
-  const ndHtml=n.nd&&n.nd.length?'<div class="defs">'+n.nd.map(d=>'<div class="nd n'+NDL[d.niv][1]+'"><header><strong>'+NDL[d.niv][0]+'</strong></header><p>'+esc(d.t)+'</p><div class="srcl">Sources</div><ul class="srcs">'+d.src.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>').join('')+'</div>':'<p class="empty">Pas encore de définition pour cette notion.</p>';
+  const ndHtml=n.nd&&n.nd.length?'<div class="defs">'+n.nd.map(d=>'<details class="nd n'+NDL[d.niv][1]+'" data-lv="'+NDL[d.niv][0]+'"'+(NDF().has(NDL[d.niv][0])?'':' open')+'><summary><strong>'+NDL[d.niv][0]+'</strong></summary><p>'+esc(d.t)+'</p><div class="srcl">Sources</div><ul class="srcs">'+d.src.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>').join('')+'</div>':'<p class="empty">Pas encore de définition pour cette notion.</p>';
   const m=minMots(n);
   const warn=(m!=null&&m<10)?'<p class="note"><span class="flag f-warn">à trancher</span> La version V1 et la révision IA disent des choses différentes. Le choix se fait dans la feuille « Définitions concurrentes » du classeur.</p>':'';
   $('#detail').innerHTML='<h2>'+esc(n.nom)+'</h2><div class="meta">'+dots(n)+'</div>'
@@ -515,7 +519,7 @@ const hd=document.querySelector('header'),it=$('#introtog');
 function intro(c){hd.classList.toggle('compact',c);it.textContent=c?'Afficher l’introduction':'Masquer l’introduction';it.setAttribute('aria-pressed',c);put('craie-intro',c?'0':'1')}
 intro(get('craie-intro')==='0');it.addEventListener('click',()=>intro(!hd.classList.contains('compact')));
 $('#foldall').addEventListener('click',()=>{document.querySelectorAll('#tree details[open]').forEach(d=>d.open=false);document.querySelectorAll('#detail details[open]').forEach(d=>d.open=false);document.querySelectorAll('#detail h3.fh:not(.closed)').forEach(h=>tog(h,true));});
-$('#unfoldall').addEventListener('click',()=>{document.querySelectorAll('#tree details:not([open])').forEach(d=>d.open=true);document.querySelectorAll('#detail h3.fh.closed').forEach(h=>tog(h,false));});
+$('#unfoldall').addEventListener('click',()=>{document.querySelectorAll('#tree details:not([open])').forEach(d=>d.open=true);document.querySelectorAll('#detail details:not([open])').forEach(d=>d.open=true);document.querySelectorAll('#detail h3.fh.closed').forEach(h=>tog(h,false));});
 let closed=new Set();try{closed=new Set(JSON.parse(get('craie-fold')||'[]'))}catch(e){}
 function sibs(h){const out=[];let n=h.nextElementSibling;while(n&&n.tagName!=='H3'&&n.tagName!=='H2'){out.push(n);n=n.nextElementSibling}return out}
 function tog(h,c,keep){h.classList.toggle('closed',c);h.setAttribute('aria-expanded',!c);sibs(h).forEach(x=>x.classList.toggle('fhid',c));if(!keep){const k=h.textContent.trim();c?closed.add(k):closed.delete(k);put('craie-fold',JSON.stringify([...closed]))}}
