@@ -1,0 +1,16 @@
+{
+  "name": "CrAIe : notions de gestion, 1re STMG au BTS CG",
+  "short_name": "CrAIe",
+  "description": "Les notions de gestion, de droit et d’économie de la 1re STMG au BTS CG, avec définitions, formules, organisations et annales.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f6f3",
+  "theme_color": "#1f2a27",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
