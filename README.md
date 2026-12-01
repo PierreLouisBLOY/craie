@@ -9,3 +9,5 @@ Application web autonome, installable sur téléphone (iPhone et Android) et uti
 - Android : ouvrir le lien dans Chrome, menu ⋮, « Installer l’application » (ou « Ajouter à l’écran d’accueil »).
 
 Toutes les données sont intégrées dans `index.html`. Les PDF des sujets et corrigés renvoient vers leur source en ligne.
+
+Licence : contenu sous [CC BY-NC-SA 4.0](LICENSE).
