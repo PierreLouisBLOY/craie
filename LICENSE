@@ -1,27 +1,39 @@
 CrAIe : notions de gestion, de droit et d'économie, de la 1re STMG au BTS CG
+Copyright (c) 2026 l'auteur de CrAIe. Tous droits réservés.
 
-Contenu (définitions, rattachements aux programmes, fiches d'organisations,
-propositions de corrigés et code de l'application) mis à disposition selon les
-termes de la licence Creative Commons Attribution - Pas d'Utilisation
-Commerciale - Partage dans les Mêmes Conditions 4.0 International
-(CC BY-NC-SA 4.0).
+1. Propriété
+L'application CrAIe, son code source, sa structure, ses textes (définitions,
+rattachements aux programmes, fiches d'organisations, propositions de
+corrigés), sa base de données et ses éléments graphiques sont protégés par le
+Code de la propriété intellectuelle. Aucun droit n'est cédé en dehors de
+l'autorisation prévue à l'article 2.
 
-Vous êtes autorisé à :
-- Partager : copier, distribuer et communiquer le matériel par tous moyens et
-  sous tous formats ;
-- Adapter : remixer, transformer et créer à partir du matériel.
+2. Autorisation d'utilisation gratuite
+Les élèves et les enseignants peuvent utiliser gratuitement l'application, en
+ligne ou installée sur leur appareil, à titre personnel et pédagogique
+(révision, préparation et animation de cours), y compris en classe.
 
-Selon les conditions suivantes :
-- Attribution : vous devez créditer l'œuvre (« CrAIe »), intégrer un lien vers
-  la licence et indiquer si des modifications ont été effectuées ;
-- Pas d'utilisation commerciale ;
-- Partage dans les mêmes conditions : si vous modifiez le matériel, vous devez
-  le diffuser sous la même licence.
+3. Interdictions
+Sans accord écrit préalable de l'auteur, il est interdit :
+- de copier, reproduire ou extraire tout ou partie du code, des textes ou de
+  la base de données, sauf de courtes citations pour un usage pédagogique,
+  avec mention de la source « CrAIe » ;
+- de modifier, adapter, traduire ou créer une œuvre dérivée ;
+- de redistribuer, republier ou héberger l'application ou son contenu, y
+  compris gratuitement ;
+- de faire tout usage commercial, direct ou indirect, de l'application ou de
+  son contenu.
+La consultation du dépôt public ne donne aucun de ces droits.
 
-Texte complet : https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.fr
-Résumé : https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr
-
+4. Contenus de tiers
 Les extraits des programmes officiels (Bulletin officiel de l'Éducation
-nationale) restent la propriété de leurs auteurs. Les sujets et corrigés
+nationale) restent soumis à leur propre régime. Les sujets et corrigés
 officiels du baccalauréat ne sont pas redistribués : l'application renvoie à
 leur source.
+
+5. Absence de garantie
+L'application est fournie en l'état. Les propositions de corrigé rédigées par
+intelligence artificielle ne sont pas des documents officiels.
+
+Pour toute demande d'autorisation : ouvrir une demande (« issue ») sur le
+dépôt GitHub du projet.

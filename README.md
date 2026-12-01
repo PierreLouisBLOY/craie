@@ -10,4 +10,4 @@ Application web autonome, installable sur téléphone (iPhone et Android) et uti
 
 Toutes les données sont intégrées dans `index.html`. Les PDF des sujets et corrigés renvoient vers leur source en ligne.
 
-Licence : contenu sous [CC BY-NC-SA 4.0](LICENSE).
+Licence : tous droits réservés, utilisation gratuite à titre personnel et pédagogique uniquement. Voir [LICENSE](LICENSE).
